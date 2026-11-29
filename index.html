@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://houroftwilight.net/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="The Hour of Twilight logo">
 
-<!-- Structured data for search engines. The two Event startDates also drive the on-page countdowns. -->
+<!-- Structured data for search engines. The Event startDate also drives the on-page countdown. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,19 +74,6 @@
       "isPartOf": { "@id": "https://houroftwilight.net/#website" },
       "about": { "@id": "https://houroftwilight.net/#game" },
       "primaryImageOfPage": "https://houroftwilight.net/assets/img/og-image.jpg"
-    },
-    {
-      "@type": "Event",
-      "@id": "https://houroftwilight.net/#stability-test",
-      "name": "The Hour of Twilight — Stability Test",
-      "description": "An open stability test of The Hour of Twilight servers ahead of the beta launch.",
-      "startDate": "2026-11-28T15:00:00Z",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-      "location": { "@type": "VirtualLocation", "url": "https://houroftwilight.net/" },
-      "image": "https://houroftwilight.net/assets/img/og-image.jpg",
-      "organizer": { "@id": "https://houroftwilight.net/#organization" },
-      "about": { "@id": "https://houroftwilight.net/#game" }
     },
     {
       "@type": "Event",
@@ -216,12 +203,7 @@
 </nav>
 
 <section class="timers">
-  <!-- Times come from the matching Event "startDate" in the JSON-LD block in <head>. -->
-  <div class="timer" data-event="stability-test">
-    <h2>Stability Test</h2>
-    <div class="clock"></div>
-    <div class="when"></div>
-  </div>
+  <!-- Time comes from the matching Event "startDate" in the JSON-LD block in <head>. -->
   <div class="timer" data-event="beta-launch">
     <h2>Beta Launch</h2>
     <div class="clock"></div>
@@ -230,13 +212,13 @@
 </section>
 
 <script>
-  // Show each launch in the viewer's own timezone, e.g. "Sat, Nov 28, 12:00 PM EST".
+  // Show the launch in the viewer's own timezone, e.g. "Fri, Dec 4, 10:00 AM EST".
   const fmt = new Intl.DateTimeFormat(undefined, {
     weekday: 'short', day: 'numeric', month: 'short',
     hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
   });
 
-  // Launch times live in one place: the Event entries of the JSON-LD structured data.
+  // The launch time lives in one place: the Event entry of the JSON-LD structured data.
   const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
   const startOf = id => graph.find(n => n['@id'].endsWith('#' + id)).startDate;
 
